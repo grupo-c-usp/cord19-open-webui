@@ -1,0 +1,33 @@
+[project]
+name = "cord19-genai-fe"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Matheus Pereira",email = "pnmatheus@usp.br"}
+]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "langchain>=1.0.0,<=1.2.10",
+    "langchain-ollama>=1.1.0,<2.0.0",
+    "requests>=2.33.1,<3.0.0",
+    "databricks-sdk>=0.105.0,<0.106.0",
+    "python-dotenv>=1.2.2,<2.0.0",
+    "databricks-langchain>=0.19.0,<0.20.0",
+    "databricks-vectorsearch (>=0.67,<0.68)"
+]
+
+[tool.poetry.group.dev.dependencies]
+taskipy = "^1.14.1"
+pytest = "^9.0.3"
+pytest-mock = "^3.15.1"
+pytest-asyncio = "^1.3.0"
+
+[tool.taskipy.tasks]
+requirements = "scripts/gen-requirements.sh"
+
+[tool.poetry]
+packages = [{include = "app"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,65 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      - ollama:/root/.ollama
+    ports:
+      - "11434:11434"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: always
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:cuda
+    container_name: open-webui
+    volumes:
+      - open-webui:/app/backend/data
+    depends_on:
+      - ollama
+    ports:
+      - "3000:8080"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    env_file:
+      - .env
+    environment:
+      - 'OLLAMA_BASE_URL=http://ollama:11434'
+      - 'OPENWEBUI_NAME=My Custom WebUI'
+      - 'ENABLE_PERSISTENT_CONFIG=True'
+      - 'ENABLE_MANIFOLD_MODELS=True'
+      - 'PIPELINES_API_URLS=http://pipelines:9099'
+    restart: always
+
+  pipelines:
+    image: ghcr.io/open-webui/pipelines:main
+    container_name: pipelines
+    ports:
+      - "9099:9099"
+    volumes:
+      - ./app/pipelines:/app/pipelines
+    env_file:
+      - .env
+    environment:
+      - 'OLLAMA_BASE_URL=http://ollama:11434'
+      - 'PIPELINES_REQUIREMENTS_PATH=/app/pipelines/requirements.txt'
+      - 'PIPELINES_API_KEY=0p3n-w3bu!'
+    restart: always
+
+volumes:
+  ollama:
+  open-webui:
