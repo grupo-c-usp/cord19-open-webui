@@ -181,3 +181,5 @@ GEMINI.md
 
 # pipelines config file
 app/pipelines/databricks_rag/valves.json
+
+.vscode/
