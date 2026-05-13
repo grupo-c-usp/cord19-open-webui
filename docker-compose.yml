@@ -43,6 +43,7 @@ services:
       - 'ENABLE_PERSISTENT_CONFIG=True'
       - 'ENABLE_MANIFOLD_MODELS=True'
       - 'PIPELINES_API_URLS=http://pipelines:9099'
+      - 'PIPELINES_API_KEY=0p3n-w3bu!'
     restart: always
 
   pipelines:

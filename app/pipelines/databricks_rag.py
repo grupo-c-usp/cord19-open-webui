@@ -74,7 +74,7 @@ class Pipeline:
     def __init__(self):
         self.type = "manifold"
         self.id = "cord19_scientific_assistant"
-        self.name = "Cord-19 Scientific Assistant: "
+        self.name = "Scientific Assistant: "
 
         # Initialize valves with default or environment values
         self.valves = self.Valves()
@@ -93,11 +93,10 @@ class Pipeline:
         logger.info(f"on_shutdown:{self.name}")
         pass
 
-    def get_databricks_models(self):
-        return [{"id": "llama3.2-langchain", "name": "Llama 3.2 (LangChain + Databricks)"}]
-
     def pipelines(self) -> List[dict]:
-        return self.get_databricks_models()
+        return [
+            {"id": "cord19_rag_model", "name": "Cord-19 RAG (Databricks + Ollama)"}
+        ]
 
     def initialize_clients(self):
         """Initialize Databricks and Vector Store clients using current valve values."""
